@@ -1,0 +1,77 @@
+[gd_scene load_steps=6 format=3 uid="uid://d4dsjlhxs7jyu"]
+
+[ext_resource type="Script" uid="uid://bg15r6pu6423l" path="res://weaponscript.gd" id="1_8rdxu"]
+[ext_resource type="ArrayMesh" uid="uid://pwdf665wbydj" path="res://Art/Stocks/StockStockMesh.obj" id="2_ua6fc"]
+[ext_resource type="Script" uid="uid://bmf6va0g3adkv" path="res://label.gd" id="3_ajdyi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6rbcj"]
+transparency = 1
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a4elq"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Part" type="Node3D"]
+script = ExtResource("1_8rdxu")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, 11, 0, 8)
+layers = 2
+mesh = ExtResource("2_ua6fc")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_6rbcj")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="MouseInnerator" type="Area3D" parent="."]
+
+[node name="CameraPivot2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 100, 0)
+visible = false
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CameraPivot2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
+visible = false
+light_energy = 16.0
+omni_range = 90.0
+omni_attenuation = 0.9
+
+[node name="Label" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1152.0
+offset_top = -648.0
+offset_right = -961.0
+offset_bottom = -489.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_ajdyi")
+
+[node name="Trim" type="ColorRect" parent="Label"]
+modulate = Color(0.79418486, 0.4241861, 3.85046e-07, 1)
+layout_mode = 0
+offset_right = 234.0
+offset_bottom = 148.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Label"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 232.0
+offset_bottom = 146.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_a4elq")
+text = "Ice Mag
+Return to the briny deep 
+when done
+Imbues bullets with all the
+ power of a ice cube"
+
+[connection signal="mouse_entered" from="MouseInnerator" to="." method="_on_mouse_innerator_mouse_entered"]
+[connection signal="mouse_exited" from="MouseInnerator" to="." method="_on_mouse_innerator_mouse_exited"]

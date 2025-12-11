@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3 uid="uid://dgjfjm61gg2mu"]
+
+[ext_resource type="ArrayMesh" uid="uid://bq1umltv8o38y" path="res://Art/Bodies/GunBodyMesh.obj" id="1_2i6y6"]
+[ext_resource type="Script" uid="uid://dhrgmxxhdh06k" path="res://body.gd" id="1_in4ii"]
+[ext_resource type="ArrayMesh" uid="uid://ojo1tuyjskn" path="res://Art/Sights/ScopeSightMesh.obj" id="3_2knqw"]
+[ext_resource type="ArrayMesh" uid="uid://cl26ggvo6v57k" path="res://Art/Mags/FireMagMesh.obj" id="4_2knqw"]
+[ext_resource type="ArrayMesh" uid="uid://c1quyb2dpcu01" path="res://Art/Barrels/BonkersBarrelMesh.obj" id="5_2knqw"]
+[ext_resource type="ArrayMesh" uid="uid://cwwoty40hl64s" path="res://Art/Stocks/SpringStockMesh.obj" id="6_2knqw"]
+
+[node name="BodyCam" type="Node3D"]
+script = ExtResource("1_in4ii")
+
+[node name="MeshPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 4.75)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="MeshPivot"]
+mesh = ExtResource("1_2i6y6")
+
+[node name="SightPivot" type="Node3D" parent="MeshPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 5)
+
+[node name="SightMesh" type="MeshInstance3D" parent="MeshPivot/SightPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 80)
+mesh = ExtResource("3_2knqw")
+
+[node name="MagPivot" type="Node3D" parent="MeshPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="MagMesh" type="MeshInstance3D" parent="MeshPivot/MagPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+mesh = ExtResource("4_2knqw")
+
+[node name="BarrelPivot" type="Node3D" parent="MeshPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+
+[node name="BarrelMesh" type="MeshInstance3D" parent="MeshPivot/BarrelPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, 0, 0)
+mesh = ExtResource("5_2knqw")
+
+[node name="StockPivot" type="Node3D" parent="MeshPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.5, 0, 0)
+
+[node name="StockMesh" type="MeshInstance3D" parent="MeshPivot/StockPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, 0)
+mesh = ExtResource("6_2knqw")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, 0, 44, 0)
+projection = 1
+size = 80.0
+
+[node name="LightPivot" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="LightPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.90107703, 0.43365914, 0, -0.43365914, -0.90107703, 0, 94, 0)
+light_cull_mask = 4294967293
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+
+[node name="Label" type="Label" parent="Area2D"]
+offset_left = 471.0
+offset_top = 21.0
+offset_right = 511.0
+offset_bottom = 44.0
+
+[node name="BlueHue" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.45268375, 0.0077811945, -0.89163715, 0.8916711, -0.003950359, 0.45266646, 1.7300902e-10, -0.9999619, -0.008726533, -121.006, 72, 0)
+light_color = Color(0.1882353, 0.2, 1, 1)
+light_cull_mask = 4294967293
+
+[node name="RedHue" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.419421, 0.24215296, 0.8748989, -0.7576846, -0.43744949, 0.48430568, 0.50000006, -0.8660253, 4.3586095e-08, 121, 90, 0)
+light_color = Color(1, 0.14901961, 0.20392157, 1)
+light_cull_mask = 4294967293
